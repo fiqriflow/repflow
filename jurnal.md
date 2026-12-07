@@ -1,5 +1,10 @@
 # Jurnal Repflow
 
+## 2026-12-07 — v0.2.2
+- Fitur: opsi "Sebut set ke berapa saat rest" (`announceSet`) — suara "Istirahat. Set ke 2 selesai" (tradisional) / "Putaran ke 1 selesai" (circuit, rest antar putaran).
+- Tampilan rest kini menampilkan "Set 2/3 selesai". Bisa digabung dengan "Umumkan gerakan selanjutnya".
+- Rest antar gerakan di circuit tidak menyebut set (hanya jika announceNext aktif).
+
 ## 2026-12-07 — v0.2.1
 - Fix: klik "+ Tradisional/Circuit" tidak lagi langsung membuat card (salah pencet). Program baru berupa draft di editor, baru tersimpan setelah klik **Simpan** + konfirmasi.
 - Editor tidak lagi autosave; ada tombol Simpan (bar bawah), status "Belum disimpan", peringatan saat Kembali/tutup tab dengan perubahan belum disimpan.

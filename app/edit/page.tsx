@@ -148,6 +148,10 @@ function Editor() {
               Sebut nama gerakan
             </label>
             <label className="flex items-center gap-2">
+              <input type="checkbox" checked={p.audio.announceSet} onChange={(e) => setAudio({ announceSet: e.target.checked })} />
+              Sebut set ke berapa saat rest
+            </label>
+            <label className="flex items-center gap-2">
               <input type="checkbox" checked={p.audio.announceNext} onChange={(e) => setAudio({ announceNext: e.target.checked })} />
               Umumkan gerakan selanjutnya
             </label>

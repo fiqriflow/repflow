@@ -23,6 +23,7 @@ export const defaultAudio = (): AudioCfg => ({
   timeCountFrom: 3,
   halfway: "beep",
   announceName: false,
+  announceSet: false,
   announceNext: false,
   startSound: "beep",
 });
@@ -131,6 +132,7 @@ function sanitize(raw: any): Program | null {
       timeCountFrom: num(a.timeCountFrom, da.timeCountFrom),
       halfway: snd(a.halfway, da.halfway),
       announceName: !!a.announceName,
+      announceSet: !!a.announceSet,
       announceNext: !!a.announceNext,
       startSound: ["off", "beep", "voice", "whistle"].includes(a.startSound) ? a.startSound : da.startSound,
     },

@@ -21,6 +21,7 @@ Status: ✅ selesai · 🟡 sebagian · ⬜ belum
 | Audio waktu | Off / beep / suara; mulai bunyi di detik sisa ke-N | ✅ |
 | Audio waktu | Tanda setengah jalan (beep beda / suara "Setengah") | ✅ |
 | Audio | Sebut nama gerakan (opsional) | ✅ |
+| Audio | Sebut "Set ke N selesai" saat rest per set (tradisional) / "Putaran ke N selesai" (circuit) (v0.2.2) | ✅ |
 | Audio | Umumkan "gerakan selanjutnya, {nama}" saat bersiap/rest (v0.2.0) | ✅ |
 | Audio | Bunyi mulai gerakan: mati / beep / suara "Mulai" / peluit (v0.2.0) | ✅ |
 | Player | Jeda/lanjut, lewati, ulang step, progress ring, progress total | ✅ |

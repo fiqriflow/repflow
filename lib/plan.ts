@@ -8,6 +8,7 @@ export interface Step {
   reps: number;
   repGap: number;
   duration: number;
+  spoken?: string; // ucapan info set (rest)
   next?: string;
 }
 
@@ -29,8 +30,8 @@ export function buildSteps(p: Program): Step[] {
       duration: e.duration,
     };
   };
-  const rest = (sec: number): Step => ({
-    kind: "rest", label: "Istirahat", sub: "", mode: "time", reps: 0, repGap: 0, duration: sec,
+  const rest = (sec: number, sub = "", spoken?: string): Step => ({
+    kind: "rest", label: "Istirahat", sub, spoken, mode: "time", reps: 0, repGap: 0, duration: sec,
   });
 
   if (p.type === "traditional") {
@@ -38,7 +39,7 @@ export function buildSteps(p: Program): Step[] {
       for (let s = 1; s <= e.repeat; s++) {
         steps.push(work(i, `Set ${s}/${e.repeat}`));
         const last = i === p.exercises.length - 1 && s === e.repeat;
-        if (!last && e.rest > 0) steps.push(rest(e.rest));
+        if (!last && e.rest > 0) steps.push(rest(e.rest, `Set ${s}/${e.repeat} selesai`, `Set ke ${s} selesai`));
       }
     });
   } else {
@@ -47,7 +48,7 @@ export function buildSteps(p: Program): Step[] {
         steps.push(work(i, `Putaran ${r}/${p.sets}`));
         const lastEx = i === p.exercises.length - 1;
         if (!lastEx && p.restBetweenExercises > 0) steps.push(rest(p.restBetweenExercises));
-        if (lastEx && r < p.sets && p.restBetweenSets > 0) steps.push(rest(p.restBetweenSets));
+        if (lastEx && r < p.sets && p.restBetweenSets > 0) steps.push(rest(p.restBetweenSets, `Putaran ${r}/${p.sets} selesai`, `Putaran ke ${r} selesai`));
       });
     }
   }

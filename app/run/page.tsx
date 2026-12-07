@@ -60,9 +60,15 @@ function Runner() {
       if (a.announceName) words.push(st.label);
       if (a.startSound === "voice") words.push("Mulai");
       if (words.length) speak(words.join(", "), a.startSound === "beep" || a.startSound === "whistle");
+    } else if (st.kind === "rest") {
+      const words: string[] = [];
+      if (a.announceSet && st.spoken) words.push(st.spoken);
+      if (a.announceNext && st.next) words.push(`Gerakan selanjutnya, ${st.next}`);
+      if (words.length) speak(["Istirahat", ...words].join(". "));
+      else if (a.announceName) speak("Istirahat");
     } else if (a.announceNext && st.next) {
-      speak(`${st.kind === "rest" ? "Istirahat. " : ""}Gerakan selanjutnya, ${st.next}`);
-    } else if (st.kind === "rest" && a.announceName) speak("Istirahat");
+      speak(`Gerakan selanjutnya, ${st.next}`);
+    }
   };
 
   const finish = () => {

@@ -21,6 +21,7 @@ export interface AudioCfg {
   timeCountFrom: number; // mulai bunyi di detik ke-N tersisa (0 = mati)
   halfway: Sound; // pemberitahuan setengah jalan
   announceName: boolean; // sebut nama gerakan (suara)
+  announceSet: boolean; // sebut "Set ke N selesai" saat rest
   announceNext: boolean; // umumkan "gerakan selanjutnya" saat rest/bersiap
   startSound: StartSound; // bunyi tanda mulai gerakan
 }

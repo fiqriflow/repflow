@@ -4,7 +4,7 @@
 - `Program`: id, name, type (`traditional|circuit`), sets, restBetweenExercises, restBetweenSets, exercises[], audio, createdAt, updatedAt
 - `Exercise`: id, name, mode (`reps|time`), reps, repGap (dtk/rep), duration (dtk), repeat, rest
   - `repeat`/`rest` dipakai tradisional saja; circuit memakai `sets` + rest tingkat program.
-- `AudioCfg`: repSound, repDir, timeSound, timeCountFrom, halfway, announceName, announceNext, startSound (`off|beep|voice|whistle`)
+- `AudioCfg`: repSound, repDir, timeSound, timeCountFrom, halfway, announceName, announceSet, announceNext, startSound (`off|beep|voice|whistle`)
   - Data lama otomatis dilengkapi default di `loadAll()`.
 
 ## Penyimpanan

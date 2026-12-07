@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Page } from "@/components/ui";
 import { buildSteps, fmtMin, totalSeconds } from "@/lib/plan";
 import {
-  downloadText, duplicate, exportJson, importJson, loadAll, newProgram, remove, upsert,
+  downloadText, duplicate, exportJson, importJson, loadAll, remove,
 } from "@/lib/storage";
 import { Program, ProgramType } from "@/lib/types";
 
@@ -17,9 +17,7 @@ export default function Home() {
   useEffect(refresh, []);
 
   const create = (t: ProgramType) => {
-    const p = newProgram(t);
-    upsert(p);
-    router.push(`/edit?id=${p.id}`);
+    router.push(`/edit?new=${t}`); // belum tersimpan sampai klik Simpan
   };
 
   const onImport = async (f?: File) => {

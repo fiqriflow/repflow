@@ -1,5 +1,10 @@
 # Jurnal Repflow
 
+## 2026-12-07 — v0.2.1
+- Fix: klik "+ Tradisional/Circuit" tidak lagi langsung membuat card (salah pencet). Program baru berupa draft di editor, baru tersimpan setelah klik **Simpan** + konfirmasi.
+- Editor tidak lagi autosave; ada tombol Simpan (bar bawah), status "Belum disimpan", peringatan saat Kembali/tutup tab dengan perubahan belum disimpan.
+- "Mulai" di editor hanya muncul setelah tersimpan.
+
 ## 2026-12-07 — v0.2.0
 - Fitur: opsi suara "Gerakan selanjutnya, {nama}" saat bersiap/rest (`announceNext`).
 - Fitur: opsi bunyi mulai gerakan — mati / beep / suara "Mulai" / peluit (`startSound`).

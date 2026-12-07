@@ -5,7 +5,7 @@ Web app / PWA interval timer olahraga. Dua metode: **Tradisional** (set & reps) 
 - Stack: Next.js 16 (App Router) · Tailwind CSS 3 · TypeScript · dnd-kit
 - Hosting: Vercel
 - Data: lokal (`localStorage`), export/import JSON
-- Versi: **0.2.0** (lihat `jurnal.md`)
+- Versi: **0.2.1** (lihat `jurnal.md`)
 
 ## Jalankan
 ```bash

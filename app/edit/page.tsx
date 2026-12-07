@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, DragEndEvent,
 } from "@dnd-kit/core";
@@ -10,7 +10,7 @@ import {
 } from "@dnd-kit/sortable";
 import ExerciseCard from "@/components/ExerciseCard";
 import { NumField, Page, SelectField } from "@/components/ui";
-import { defaultExercise, getProgram, uid, upsert } from "@/lib/storage";
+import { defaultExercise, getProgram, newProgram, uid, upsert } from "@/lib/storage";
 import { AudioCfg, Exercise, Program, Sound, StartSound } from "@/lib/types";
 
 const START: { v: StartSound; t: string }[] = [
@@ -27,20 +27,43 @@ const SOUND: { v: Sound; t: string }[] = [
 ];
 
 function Editor() {
-  const id = useSearchParams().get("id") || "";
+  const router = useRouter();
+  const sp = useSearchParams();
+  const id = sp.get("id") || "";
+  const nw = sp.get("new");
   const [p, setP] = useState<Program | null | undefined>(undefined);
+  const [dirty, setDirty] = useState(false);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
-  useEffect(() => { setP(getProgram(id) ?? null); }, [id]);
-  useEffect(() => { if (p) upsert(p); }, [p]);
+  useEffect(() => {
+    if (nw === "traditional" || nw === "circuit") { setP(newProgram(nw)); setDirty(true); }
+    else { setP(getProgram(id) ?? null); setDirty(false); }
+  }, [id, nw]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const h = (ev: BeforeUnloadEvent) => { ev.preventDefault(); };
+    window.addEventListener("beforeunload", h);
+    return () => window.removeEventListener("beforeunload", h);
+  }, [dirty]);
 
   if (p === undefined) return <Page><p className="text-sm text-mute">Memuat…</p></Page>;
   if (p === null) return <Page><p className="text-sm">Program tidak ditemukan. <Link className="underline" href="/">Kembali</Link></p></Page>;
 
-  const set = (patch: Partial<Program>) => setP({ ...p, ...patch });
+  const set = (patch: Partial<Program>) => { setP({ ...p, ...patch }); setDirty(true); };
+  const save = () => {
+    if (!confirm(`Simpan "${p.name || "Tanpa nama"}"?`)) return;
+    upsert(p);
+    setDirty(false);
+    router.replace(`/edit?id=${p.id}`);
+  };
+  const back = () => {
+    if (dirty && !confirm("Perubahan belum disimpan. Keluar tanpa menyimpan?")) return;
+    router.push("/");
+  };
   const setEx = (exId: string, patch: Partial<Exercise>) =>
     set({ exercises: p.exercises.map((e) => (e.id === exId ? { ...e, ...patch } : e)) });
   const setAudio = (patch: Partial<AudioCfg>) => set({ audio: { ...p.audio, ...patch } });
@@ -57,13 +80,17 @@ function Editor() {
   return (
     <Page>
       <div className="mb-4 flex items-center justify-between">
-        <Link href="/" className="btn-ghost !px-2">← Kembali</Link>
-        <Link
-          href={`/run?id=${p.id}`}
-          className={`btn-primary ${p.exercises.length ? "" : "pointer-events-none opacity-40"}`}
-        >
-          Mulai ▶
-        </Link>
+        <button className="btn-ghost !px-2" onClick={back}>← Kembali</button>
+        {dirty ? (
+          <span className="text-xs text-mute">Belum disimpan</span>
+        ) : (
+          <Link
+            href={`/run?id=${p.id}`}
+            className={`btn-primary ${p.exercises.length ? "" : "pointer-events-none opacity-40"}`}
+          >
+            Mulai ▶
+          </Link>
+        )}
       </div>
 
       <div className="card mb-4 space-y-3">
@@ -128,6 +155,14 @@ function Editor() {
         </div>
         <p className="mt-3 text-xs text-mute">Setengah jalan hanya untuk gerakan berbasis waktu ≥ 8 detik. Suara memakai bahasa Indonesia bawaan perangkat.</p>
       </details>
+
+      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-cream/90 p-3 backdrop-blur">
+        <div className="mx-auto max-w-md">
+          <button className="btn-primary w-full" disabled={!dirty} onClick={save}>
+            {dirty ? "Simpan" : "Tersimpan ✓"}
+          </button>
+        </div>
+      </div>
     </Page>
   );
 }

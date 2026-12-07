@@ -7,6 +7,7 @@ Status: ✅ selesai · 🟡 sebagian · ⬜ belum
 |---|---|---|
 | Program | Card program Tradisional & Circuit | ✅ |
 | Program | Duplikat, hapus, edit nama | ✅ |
+| Program | Simpan manual + konfirmasi; program baru tidak tersimpan sebelum Simpan; peringatan keluar tanpa simpan (v0.2.1) | ✅ |
 | Gerakan | Nama gerakan | ✅ |
 | Gerakan | Mode Repetisi (jumlah reps + jeda antar rep) | ✅ |
 | Gerakan | Mode Waktu (durasi detik) | ✅ |
